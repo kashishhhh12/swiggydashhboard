@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Swiggy Dashboard Clone</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root { --text-sm: clamp(0.875rem, 0.84rem + 0.2vw, 1rem); --text-base: clamp(1rem, 0.96rem + 0.2vw, 1.08rem); --color-border: #ecdac8; --color-divider: #f0e3d6; --color-text: #2f241a; --color-text-muted: #7c6b5d; --color-primary: #fc8019; --color-danger: #d94242; --shadow-sm: 0 6px 18px rgba(96,53,13,.08); --shadow-md: 0 14px 32px rgba(96,53,13,.12); --font-display: 'Baloo 2', cursive; --font-body: 'Inter', sans-serif; }
+    *{box-sizing:border-box} body{margin:0;min-height:100vh;font-family:var(--font-body);font-size:var(--text-base);color:var(--color-text);background:linear-gradient(180deg,#fff9f4 0%,#fff5eb 100%)} img{max-width:100%;display:block} button,input{font:inherit}
+    .app-shell{width:min(1280px,calc(100% - 24px));margin:18px auto;background:rgba(255,255,255,.9);border:2px solid rgba(122,107,93,.12);border-radius:28px;box-shadow:0 24px 60px rgba(73,43,15,.12);overflow:hidden}
+    .topbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 22px;background:rgba(255,252,248,.97);border-bottom:1px solid var(--color-divider)}
+    .brand{display:flex;align-items:center;gap:12px;min-width:170px}.brand-mark{width:44px;height:44px;border-radius:14px;background:#fc8019;display:grid;place-items:center;color:#fff;box-shadow:var(--shadow-sm)}.brand-name{font-family:var(--font-display);font-size:2rem;line-height:1;color:#d86407}
+    .search-wrap{flex:1;display:flex;align-items:center;gap:12px;background:#fff;border:1.5px solid var(--color-border);border-radius:18px;padding:0 16px;min-height:56px}.search-wrap input{border:0;outline:none;width:100%;background:transparent;color:var(--color-text);min-height:52px}
+    .cart-btn{position:relative;width:54px;height:54px;border-radius:18px;border:1.5px solid var(--color-border);background:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:var(--shadow-sm)} .cart-count{position:absolute;top:-6px;right:-4px;width:24px;height:24px;border-radius:999px;background:var(--color-danger);color:#fff;font-size:.8rem;font-weight:800;display:grid;place-items:center;border:2px solid #fff}
+    main{padding:24px 22px 34px}.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:24px;align-items:stretch;margin-bottom:24px}.hero-copy{background:linear-gradient(135deg,#fff3e4,#fff9f5 58%);border:1px solid var(--color-border);border-radius:28px;padding:28px;box-shadow:var(--shadow-sm)}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:rgba(252,128,25,.12);color:#cb640b;font-size:var(--text-sm);font-weight:700;margin-bottom:14px}.hero-title{font-family:var(--font-display);font-size:clamp(2rem,1.6rem + 1.8vw,3.4rem);line-height:.96;margin:0}.hero-visual{position:relative;min-height:280px;background:linear-gradient(160deg,#3c1d08,#16110f 70%);border-radius:28px;overflow:hidden;box-shadow:var(--shadow-md)}
+    .hero-visual img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.68}.hero-overlay{position:absolute;inset:auto 20px 18px 20px;padding:18px;border-radius:20px;background:rgba(255,255,255,.14);color:#fff;backdrop-filter:blur(8px)}
+    .section-header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:10px 0 16px}.section-title{font-family:var(--font-display);font-size:clamp(1.65rem,1.45rem + .8vw,2.25rem);margin:0;line-height:1}.section-meta{color:var(--color-text-muted);font-size:var(--text-sm)}
+    .categories-row{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(90px,1fr);gap:14px;overflow-x:auto;padding:6px 2px 12px;margin-bottom:24px}.category-card{border:1px solid var(--color-border);background:#fff;border-radius:24px;padding:14px 10px 12px;text-align:center;cursor:pointer;min-width:92px;box-shadow:var(--shadow-sm)}.category-card.active{transform:translateY(-4px);border-color:rgba(252,128,25,.7);background:linear-gradient(180deg,#fff7ef,#fff1e4)}.category-icon{width:62px;height:62px;margin:0 auto 10px;border-radius:999px;display:grid;place-items:center;font-size:1.9rem;background:radial-gradient(circle at top,#fff,#ffe7cd);border:1px solid #f5d9b8}.category-label{font-weight:700;font-size:var(--text-sm)}
+    .filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}.chip{border:1px solid var(--color-border);background:#fff;color:var(--color-text);border-radius:999px;padding:10px 14px;font-size:var(--text-sm);font-weight:600;cursor:pointer}.chip.active{background:var(--color-primary);color:#fff;border-color:var(--color-primary)}
+    .restaurants-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;align-items:start}.card{background:#fff;border:1px solid rgba(47,36,26,.10);border-radius:24px;overflow:hidden;box-shadow:var(--shadow-sm)}.card-media{position:relative;aspect-ratio:1.2/1;background:#f6eee5}.card-media img{width:100%;height:100%;object-fit:cover}.rating-badge{position:absolute;left:12px;bottom:12px;padding:7px 10px;border-radius:999px;background:rgba(22,17,15,.78);color:#fff;font-size:.8rem;font-weight:700}.favorite-btn{position:absolute;top:12px;right:12px;width:38px;height:38px;border-radius:999px;background:rgba(255,255,255,.92);border:1px solid rgba(47,36,26,.12);display:grid;place-items:center;cursor:pointer}
+    .card-body{padding:16px}.card-title{font-family:var(--font-display);font-size:1.7rem;line-height:.95;margin:0 0 10px}.card-subline,.card-meta,.card-location{color:var(--color-text-muted);font-size:var(--text-sm);margin-bottom:6px}.card-meta{display:flex;justify-content:space-between;gap:12px;font-variant-numeric:tabular-nums lining-nums}.offer{margin-top:10px;padding:10px 12px;border-radius:14px;background:rgba(27,166,114,.12);color:#14855b;font-size:var(--text-sm);font-weight:700}.card-actions{display:flex;gap:10px;margin-top:14px}.btn{min-height:44px;border-radius:14px;border:0;padding:0 16px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px}.btn-primary{background:linear-gradient(180deg,#ff9a3e,#fc8019);color:#fff;flex:1}.btn-secondary{background:#fff1e4;color:#cf670e;border:1px solid #ffd3ac}.empty-state{padding:26px;border:1px dashed var(--color-border);border-radius:24px;background:#fffdf9;text-align:center;color:var(--color-text-muted)}.footer-note{margin-top:28px;padding:18px 20px;border-top:1px solid var(--color-divider);color:var(--color-text-muted);font-size:var(--text-sm);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    .drawer-backdrop{position:fixed;inset:0;background:rgba(16,12,8,.38);backdrop-filter:blur(2px);display:none;z-index:90}.drawer-backdrop.open{display:block}.cart-drawer{position:fixed;top:0;right:0;height:100vh;width:min(380px,100%);background:#fffaf5;box-shadow:-16px 0 40px rgba(51,31,14,.18);transform:translateX(100%);transition:transform .25s ease;z-index:100;padding:22px;display:flex;flex-direction:column;gap:18px}.cart-drawer.open{transform:translateX(0)}
+    .drawer-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.drawer-title{font-family:var(--font-display);font-size:2rem;line-height:1;margin:0}.drawer-close{width:42px;height:42px;border-radius:14px;border:1px solid var(--color-border);background:#fff;cursor:pointer}.drawer-card{padding:16px;border:1px solid var(--color-border);border-radius:20px;background:#fff}.drawer-total{margin-top:auto;padding-top:14px;border-top:1px solid var(--color-divider);display:flex;justify-content:space-between;font-weight:800}.drawer-action{width:100%}
+    @media (max-width:1100px){.restaurants-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{grid-template-columns:1fr}} @media (max-width:720px){.app-shell{width:min(100%,calc(100% - 12px));margin:6px auto;border-radius:20px}.topbar{padding:14px;gap:10px;flex-wrap:wrap}.brand{min-width:auto}.brand-name{font-size:1.7rem}main{padding:16px 14px 24px}.hero-copy,.hero-visual{border-radius:22px}.restaurants-grid{grid-template-columns:1fr}.categories-row{grid-auto-columns:minmax(92px,92px)}.section-header{align-items:flex-start;flex-direction:column}.search-wrap{order:3;width:100%}.cart-drawer{width:100%}}
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+  <div id="drawerBackdrop" class="drawer-backdrop"></div>
+  <aside id="cartDrawer" class="cart-drawer" aria-label="Shopping cart" aria-hidden="true"></aside>
+  <script>
+    const categories = [
+      { id: 'all', label: 'All', emoji: '🍽️' }, { id: 'pizza', label: 'Pizza', emoji: '🍕' }, { id: 'burger', label: 'Burger', emoji: '🍔' },
+      { id: 'biryani', label: 'Biryani', emoji: '🍛' }, { id: 'chinese', label: 'Chinese', emoji: '🥡' }, { id: 'desserts', label: 'Desserts', emoji: '🍰' }, { id: 'healthy', label: 'Healthy', emoji: '🥗' }, { id: 'drinks', label: 'Drinks', emoji: '🥤' }
+    ];
+    const heroImage = 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=80';
+    const restaurants = [
+      { id: 1, name: 'Burger King', rating: 4.3, time: '30 mins', cuisine: 'Burgers, Fast Food', category: 'burger', price: 250, location: 'Bandra West, Mumbai', offer: 'Flat 20% off on orders above ₹299', image: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=900&q=80' },
+      { id: 2, name: 'Pizza Hut', rating: 4.2, time: '35 mins', cuisine: 'Pizzas, Italian', category: 'pizza', price: 380, location: 'Andheri East, Mumbai', offer: 'Free garlic bread on combo meals', image: 'https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=900&q=80' },
+      { id: 3, name: "Domino's", rating: 4.1, time: '30 mins', cuisine: 'Pizzas, Fast Food', category: 'pizza', price: 320, location: 'Powai, Mumbai', offer: 'Extra cheese add-on at ₹49', image: 'https://images.unsplash.com/photo-1541745537411-b8046dc6d66c?auto=format&fit=crop&w=900&q=80' },
+      { id: 4, name: 'KFC', rating: 4.0, time: '25 mins', cuisine: 'Fried Chicken, Fast Food', category: 'burger', price: 400, location: 'Lower Parel, Mumbai', offer: 'Bucket meal starting from ₹199', image: 'https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?auto=format&fit=crop&w=900&q=80' },
+      { id: 5, name: 'Biryani Blues', rating: 4.2, time: '30 mins', cuisine: 'Biryani, North Indian', category: 'biryani', price: 350, location: 'Ghatkopar, Mumbai', offer: 'Get raita and salan free', image: 'https://images.unsplash.com/photo-1633945274405-b6c8069047b0?auto=format&fit=crop&w=900&q=80' },
+      { id: 6, name: 'Behrouz Biryani', rating: 4.3, time: '35 mins', cuisine: 'Biryani, Mughlai', category: 'biryani', price: 420, location: 'Malad, Mumbai', offer: 'Flat ₹125 off on family packs', image: 'https://images.unsplash.com/photo-1701579231305-d84d8af9a3fd?auto=format&fit=crop&w=900&q=80' },
+      { id: 7, name: 'Wow! Momo', rating: 4.1, time: '25 mins', cuisine: 'Chinese, Momos', category: 'chinese', price: 280, location: 'Chembur, Mumbai', offer: 'Steam + fried momo combo deal', image: 'https://images.unsplash.com/photo-1626804475297-41608ea09aeb?auto=format&fit=crop&w=900&q=80' },
+      { id: 8, name: "Haldiram's", rating: 4.2, time: '30 mins', cuisine: 'North Indian, Snacks', category: 'healthy', price: 300, location: 'Vashi, Mumbai', offer: 'Fresh thali under ₹199', image: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=900&q=80' },
+      { id: 9, name: 'The Dessert Heaven', rating: 4.5, time: '22 mins', cuisine: 'Cakes, Brownies', category: 'desserts', price: 260, location: 'Juhu, Mumbai', offer: 'Buy 1 pastry, get 1 free', image: 'https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?auto=format&fit=crop&w=900&q=80' },
+      { id: 10, name: 'Green Bowl', rating: 4.4, time: '20 mins', cuisine: 'Salads, Healthy', category: 'healthy', price: 340, location: 'Worli, Mumbai', offer: 'Protein bowl combo at 15% off', image: 'https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?auto=format&fit=crop&w=900&q=80' },
+      { id: 11, name: 'Shake Stories', rating: 4.2, time: '18 mins', cuisine: 'Milkshakes, Coolers', category: 'drinks', price: 220, location: 'Thane West, Mumbai', offer: 'Free fries with any thick shake', image: 'https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=900&q=80' },
+      { id: 12, name: 'Dragon Wok', rating: 4.3, time: '28 mins', cuisine: 'Noodles, Chinese', category: 'chinese', price: 360, location: 'Kurla, Mumbai', offer: 'Meal box at ₹149', image: 'https://images.unsplash.com/photo-1617622141675-d3005b9067c5?auto=format&fit=crop&w=900&q=80' }
+    ];
+    let state = { query: '', activeCategory: 'all', cartItems: [], favorites: [], cartOpen: false };
+    const app = document.getElementById('app');
+    const drawer = document.getElementById('cartDrawer');
+    const backdrop = document.getElementById('drawerBackdrop');
+    const esc = (s) => String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+    const formatPrice = (n) => `₹${n}`;
+    function brandLogo(){ return `<div class="brand"><div class="brand-mark"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path fill="#fff" d="M11.2 2.5c-1.8 0-3.3.6-4.3 1.8C5.7 5.5 5.2 7 5.2 8.9c0 2.6 1 5.2 2.8 7.7 1.3 1.8 2.6 3.2 3.2 3.9.6-.7 1.9-2.1 3.2-3.9 1.8-2.5 2.8-5.1 2.8-7.7 0-1.9-.6-3.4-1.7-4.6-1.1-1.2-2.5-1.8-4.3-1.8Zm2.3 5.3h-2.2c-.6 0-1 .4-1 .9 0 .4.2.7.6 1l1.2.8c.7.5 1.1 1.2 1.1 2.2 0 1.5-1 2.6-2.5 2.9V17H9.4v-1.4h1c.5 0 .9-.4.9-.9 0-.4-.2-.7-.6-1l-1.2-.8c-.7-.5-1.1-1.2-1.1-2.2 0-1.5 1-2.6 2.6-2.9V6.5h2.5v1.3Z"/></svg></div><div class="brand-name">Swiggy</div></div>`; }
+    function filtered(){ return restaurants.filter(item => (state.activeCategory === 'all' || item.category === state.activeCategory) && (`${item.name} ${item.cuisine} ${item.location}`.toLowerCase().includes(state.query.trim().toLowerCase()))); }
+    function cartCount(){ return state.cartItems.reduce((sum, item) => sum + item.qty, 0); }
+    function cartTotal(){ return state.cartItems.reduce((sum, item) => sum + item.qty * item.price, 0); }
+    function addToCart(id){
+      const found = state.cartItems.find(item => item.id === id);
+      if(found) found.qty += 1;
+      else {
+        const source = restaurants.find(r => r.id === id);
+        state.cartItems.push({ id: source.id, name: source.name, price: source.price, qty: 1 });
+      }
+      state.cartOpen = true;
+      render();
+    }
+    function toggleCart(open){ state.cartOpen = open; render(); }
+    function changeQty(id, delta){
+      const item = state.cartItems.find(x => x.id === id);
+      if(!item) return;
+      item.qty += delta;
+      state.cartItems = state.cartItems.filter(x => x.qty > 0);
+      render();
+    }
+    function renderDrawer(){
+      drawer.className = `cart-drawer ${state.cartOpen ? 'open' : ''}`;
+      drawer.setAttribute('aria-hidden', state.cartOpen ? 'false' : 'true');
+      backdrop.className = `drawer-backdrop ${state.cartOpen ? 'open' : ''}`;
+      drawer.innerHTML = `
+        <div class="drawer-head">
+          <h2 class="drawer-title">Your Cart</h2>
+          <button class="drawer-close" id="closeDrawer" aria-label="Close cart">✕</button>
+        </div>
+        ${state.cartItems.length ? state.cartItems.map(item => `
+          <div class="drawer-card">
+            <strong>${esc(item.name)}</strong>
+            <div style="display:flex;justify-content:space-between;gap:12px;margin-top:10px;align-items:center;">
+              <span>${formatPrice(item.price)}</span>
+              <div style="display:flex;align-items:center;gap:8px;">
+                <button class="drawer-close qty-btn" data-qty="minus" data-id="${item.id}" aria-label="Decrease quantity">−</button>
+                <strong>${item.qty}</strong>
+                <button class="drawer-close qty-btn" data-qty="plus" data-id="${item.id}" aria-label="Increase quantity">+</button>
+              </div>
+            </div>
+          </div>`).join('') : `<div class="drawer-card">Cart is empty. Add items from the restaurant cards.</div>`}
+        <div class="drawer-total"><span>Total</span><span>${formatPrice(cartTotal())}</span></div>
+        <button class="btn btn-primary drawer-action">Proceed to Checkout</button>`;
+      const closeBtn = document.getElementById('closeDrawer');
+      if(closeBtn) closeBtn.addEventListener('click', () => toggleCart(false));
+      drawer.querySelectorAll('.qty-btn').forEach(btn => btn.addEventListener('click', () => changeQty(Number(btn.dataset.id), btn.dataset.qty === 'plus' ? 1 : -1)));
+      backdrop.onclick = () => toggleCart(false);
+    }
+    function render(){
+      const visible = filtered();
+      app.innerHTML = `
+      <div class="app-shell">
+        <header class="topbar">
+          ${brandLogo()}
+          <label class="search-wrap" aria-label="Search for restaurants and food">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8d7b6d" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+            <input id="searchInput" type="search" placeholder="Search for dishes, restaurants..." value="${esc(state.query)}" />
+          </label>
+          <button id="cartToggle" class="cart-btn" aria-label="Open cart with ${cartCount()} items"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#33281f" stroke-width="2" aria-hidden="true"><circle cx="9" cy="20" r="1"></circle><circle cx="18" cy="20" r="1"></circle><path d="M3 4h2l2.2 10.2a1 1 0 0 0 1 .8h9.7a1 1 0 0 0 1-.8L21 7H7"></path></svg><span class="cart-count">${cartCount()}</span></button>
+        </header>
+        <main>
+          <section class="hero">
+            <div class="hero-copy"><div class="eyebrow">⚡ Fast delivery dashboard</div><h1 class="hero-title">Cravings delivered in a bright Swiggy-style dashboard.</h1></div>
+            <div class="hero-visual"><img src="${heroImage}" alt="Restaurant dining banner" loading="lazy" width="1200" height="800"><div class="hero-overlay"><strong>Top restaurant chains in Mumbai</strong><span>Filter by category, search dishes, and add items to cart instantly.</span></div></div>
+          </section>
+          <section><div class="section-header"><div><h2 class="section-title">What's on your mind?</h2><div class="section-meta">Tap a category to highlight and filter the restaurants.</div></div></div><div class="categories-row">${categories.map(c => `<button class="category-card ${state.activeCategory===c.id?'active':''}" data-category="${c.id}"><div class="category-icon">${c.emoji}</div><div class="category-label">${c.label}</div></button>`).join('')}</div></section>
+          <section>
+            <div class="section-header"><div><h2 class="section-title">Top restaurant chains in Mumbai</h2><div class="section-meta">${visible.length} restaurants visible</div></div></div>
+            <div class="filters">${categories.map(c => `<button class="chip ${state.activeCategory===c.id?'active':''}" data-category="${c.id}">${c.label}</button>`).join('')}</div>
+            ${visible.length ? `<div class="restaurants-grid">${visible.map(item => `<article class="card"><div class="card-media"><img src="${item.image}" alt="${esc(item.name)}" loading="lazy" width="900" height="750"><div class="rating-badge">⭐ ${item.rating}</div><button class="favorite-btn" data-fav="${item.id}" aria-label="Toggle favourite"><svg width="18" height="18" viewBox="0 0 24 24" fill="${state.favorites.includes(item.id)?'#fc8019':'none'}" stroke="#fc8019" stroke-width="2"><path d="m12 21-1.45-1.32C5.4 15.04 2 11.95 2 8.15 2 5.06 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.06 22 8.15c0 3.8-3.4 6.89-8.55 11.54L12 21Z"></path></svg></button></div><div class="card-body"><h3 class="card-title">${esc(item.name)}</h3><div class="card-meta"><span>${esc(item.cuisine)}</span><span>${esc(item.time)}</span></div><div class="card-location">${esc(item.location)}</div><div class="card-subline">${formatPrice(item.price)} for two</div><div class="offer">${esc(item.offer)}</div><div class="card-actions"><button class="btn btn-primary add-cart" data-id="${item.id}">Add to Cart</button><button class="btn btn-secondary" type="button">View</button></div></div></article>`).join('')}</div>` : `<div class="empty-state">No restaurants match this search. Try another category or clear the search text.</div>`}
+            <div class="footer-note"><span>Desktop: 4 cards, tablet: 2 cards, mobile: 1 card.</span></div>
+          </section>
+        </main>
+      </div>`;
+      document.getElementById('searchInput').addEventListener('input', e => { state.query = e.target.value; render(); });
+      document.getElementById('cartToggle').addEventListener('click', () => toggleCart(true));
+      app.querySelectorAll('[data-category]').forEach(btn => btn.addEventListener('click', () => { state.activeCategory = btn.dataset.category; render(); }));
+      app.querySelectorAll('.add-cart').forEach(btn => btn.addEventListener('click', () => addToCart(Number(btn.dataset.id))));
+      app.querySelectorAll('[data-fav]').forEach(btn => btn.addEventListener('click', () => { const id = Number(btn.dataset.fav); state.favorites = state.favorites.includes(id) ? state.favorites.filter(x => x !== id) : [...state.favorites, id]; render(); }));
+      renderDrawer();
+    }
+    render();
+  </script>
+</body>
+</html>
